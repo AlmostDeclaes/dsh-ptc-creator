@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "PTC creator mode",
+    "description": "Adds a PTC creator mode preset: run_code is the only direct tool. Programs call the official Creator mode's prompt, dsh-doc skill, runtime inspection, and plugin management capabilities through the generated TypeScript SDK. Select it in a new session or under Agent presets. Turning off this bundle removes the preset without changing the official Creator mode."
+  }
+}

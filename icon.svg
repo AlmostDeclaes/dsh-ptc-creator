@@ -1,0 +1,10 @@
+<svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M12.5 10.5 5.75 18l6.75 7.5M23.5 10.5 30.25 18l-6.75 7.5" stroke="url(#ptc-creator-brackets)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M18 14.2c.45 2.55 1.25 3.35 3.8 3.8-2.55.45-3.35 1.25-3.8 3.8-.45-2.55-1.25-3.35-3.8-3.8 2.55-.45 3.35-1.25 3.8-3.8Z" fill="#D8CBFF"/>
+  <defs>
+    <linearGradient id="ptc-creator-brackets" x1="7" y1="10" x2="29" y2="26" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#67D3FA"/>
+      <stop offset="1" stop-color="#7584F6"/>
+    </linearGradient>
+  </defs>
+</svg>
