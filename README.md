@@ -14,7 +14,7 @@
 
 ## 工作原理
 
-本预设的插件列表镜像官方创造模式，唯一新增的条目是官方 PTC 根注册表：
+本预设的插件列表镜像 DSH 0.4.0-rc.1 官方创造模式（ID：`cordis`），唯一新增的条目是官方 PTC 根注册表：
 
 ```yaml
 - id: tool-registry-ptc
@@ -23,9 +23,11 @@
 
 因此模型直接看到的工具只有 `run_code`。其他能力仍由 DSH 官方工具插件提供，但只会成为程序内的 SDK 函数，不会作为顶层原生工具暴露。底层 `tool-fs`、`tool-cordis` 等条目的存在是 PTC 绑定所必需的，并不等于顶层保留了标准模式工具。
 
+0.4.0-rc.1 的官方创造模式新增了 `progress-updates`，并移除了旧版的 workflow 编排（`@deepseek-ai/dsh-workflow-ptc`、`@deepseek-ai/dsh-tool-workflow` 已不在安装中）；本预设已同步这一结构，子 Agent 工具保留为顶层条目。
+
 ## 安装
 
-要求：DSH `>=0.3.0-rc.1 <0.4.0`，且宿主已加载 PTC 运行时（默认 Web/Desktop 配置已加载）。
+要求：DSH `>=0.4.0-rc.1 <0.5.0`，且宿主已加载 PTC 运行时（默认 Web/Desktop 配置已加载）。
 
 ```powershell
 git clone https://github.com/AlmostDeclaes/dsh-ptc-creator.git
@@ -49,18 +51,19 @@ git clone https://github.com/AlmostDeclaes/dsh-ptc-creator.git
 
 ## 已验证
 
-在 DSH `0.3.0-rc.1` 的真实会话中验证过：
+在 DSH `0.4.0-rc.1`（Desktop，profile `desktop`）上验证过：
 
-- Host 预设清单中的 `ptc-creator` 健康可用，模式菜单能选择并实际运行它。
-- 模型请求的 `tools` 数组只有一项：`run_code`；在 `run_code` 内通过 `Tool.listTools` 再查询，直接工具同样只有 `run_code`。
-- 系统提示词包含创造模式专属角色设定和生成的 PTC SDK 说明；技能目录包含 `dsh-doc`。
-- 测试回合顶层只调用一次 `run_code`，内部成功以 PTC 子调用执行 `cordis_inspect`，读到 DSH 版本 `0.3.0-rc.1`；SDK 的 `read`、`skill`、`cordis_inspect`、`plugin_manager`、`write`、`plugin_market` 均存在且为函数。
-- 与原版创造模式逐项对比：没有删除或改动任何原有插件条目，只新增 `tool-registry-ptc`。
+- 宿主 `agentPresets/list` 返回的 `ptc-creator` 没有 `broken` 诊断，预设成功挂载，模式菜单会收录它。
+- 挂载后预设内的全部条目均处于可用状态（注册表审计无失败行）。
+- 升级到 0.4.0-rc.1 后，此前的预设因引用已删除的 `dsh-workflow-ptc` / `dsh-tool-workflow` 而挂载失败，被界面从模式列表过滤掉，使用它的旧会话也无法恢复；本版本已修复该问题。
+- 预设插件清单与同版本官方创造模式逐项对齐，仅新增 `tool-registry-ptc`。
+
+较早版本（DSH `0.3.0-rc.1`）曾在真实会话中验证过：模型请求的 `tools` 只有 `run_code`，SDK 绑定与 `dsh-doc` 技能正常。
 
 ## 限制
 
 - 依赖 DSH 的 PTC 运行时和上列官方包；后续 DSH 版本若调整预设声明或插件 ID，需要同步更新本仓库。
-- `engines.dsh` 限制在 `>=0.3.0-rc.1 <0.4.0`；不匹配的 DSH 版本会被兼容性检查拦下。
+- `engines.dsh` 限制在 `>=0.4.0-rc.1 <0.5.0`；不匹配的 DSH 版本会被兼容性检查拦下。
 - 本预设复制的是声明式插件清单，不会自动获得未来 DSH 升级给内置创造模式新增的能力。
 
 ## 卸载
